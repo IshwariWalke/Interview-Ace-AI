@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(147, 51, 234, 0.35);
+}
+
+/* Visible keyboard focus ring everywhere, respecting the brief's accent gradient */
+:focus-visible {
+  outline: 2px solid #9333EA;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface-raised dark:bg-surface-raised bg-white border border-white/5 dark:border-white/5 rounded-xl2 p-6 shadow-sm;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-medium text-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-gradient text-white hover:shadow-glow hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply btn bg-white/5 text-ink border border-white/10 hover:bg-white/10;
+  }
+
+  .input {
+    @apply w-full rounded-lg bg-white/5 border border-white/10 px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-brand-purple outline-none transition-colors;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium;
+  }
+
+  .score-ring-track {
+    stroke: rgba(255, 255, 255, 0.08);
+  }
+}
